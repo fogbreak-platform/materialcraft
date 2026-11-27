@@ -34,7 +34,7 @@ mod web_app {
     use wasm_bindgen::closure::Closure;
 
     use crate::host_bridge::{
-        self, ActionKind, ActionQueue, HostContext, build_ready_detail, dispatch_host_event,
+        ActionKind, ActionQueue, HostContext, build_ready_detail, dispatch_host_event,
         encode_b64, export_slug, install_host_rpc, mime_for_format, reject_err, resolve_ok,
     };
     use crate::theme::{self, ThemeMode};
