@@ -37,7 +37,7 @@ impl MaterialCraftApp {
         self.updates_rt.startup_check = on;
     }
 
-    /// Whether this build installs its own updates (a Nightly is managed by ArtCraft Launcher).
+    /// Whether this build installs its own updates (a Nightly is managed by Fogbreak Launcher).
     pub fn updates_enabled(&self) -> bool {
         self.updates_rt.updater.is_some()
     }
@@ -46,7 +46,7 @@ impl MaterialCraftApp {
 /// Help > Check for updates: the next frame starts a check whose outcome the result dialog shows
 pub(crate) fn check(app: &mut MaterialCraftApp) {
     if app.updates_rt.updater.is_none() {
-        app.toast(crate::i18n::tr("Updates are managed by ArtCraft Launcher"), false);
+        app.toast(crate::i18n::tr("Updates are managed by Fogbreak Launcher"), false);
         return;
     }
     app.updates_rt.check_requested = true;

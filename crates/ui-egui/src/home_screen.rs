@@ -18,7 +18,7 @@ const STARTUP_BAR_HEIGHT: f32 = 32.0;
 /// The links down the left side, under their headings: (heading, [(label, Help menu id)])
 const LINKS: [(&str, &[(&str, &str)]); 2] = [
     ("Learn", &[("Tutorials", "ui.help.tutorials"), ("Documentation", "ui.help.docs"), ("What's new", "ui.help.news")]),
-    ("Community", &[("Community (Discord)", "ui.help.discord"), ("Report a bug", "ui.help.bug"), ("All Craft apps", "ui.help.apps")]),
+    ("Community", &[("Community", "ui.help.discord"), ("Report a bug", "ui.help.bug"), ("All Fogbreak apps", "ui.help.apps")]),
 ];
 
 pub(crate) fn show(app: &mut MaterialCraftApp, ctx: &egui::Context) {
@@ -55,7 +55,7 @@ fn left_rail(app: &mut MaterialCraftApp, ui: &mut Ui) {
     ui.horizontal(|ui| {
         ui.add_space(RAIL_PADDING);
         ui.vertical(|ui| {
-            ui.label(RichText::new("MaterialCraft").size(22.0).strong().color(tokens.accent));
+            ui.label(RichText::new("Fogbreak Material").size(22.0).strong().color(tokens.accent));
             ui.label(RichText::new(format!("{} {}", tr("Version"), materialcraft_engine::VERSION)).small().color(tokens.text_dim));
             ui.add_space(16.0);
 
@@ -88,7 +88,7 @@ fn left_rail(app: &mut MaterialCraftApp, ui: &mut Ui) {
 fn start(app: &mut MaterialCraftApp, ui: &mut Ui) {
     let tokens = Tokens::get(ui.ctx());
     let free = !Modality::capture(app, ui.ctx()).is_blocked();
-    ui.label(RichText::new(tr("Welcome to MaterialCraft")).size(20.0).strong().color(tokens.text_strong));
+    ui.label(RichText::new(tr("Welcome to Fogbreak Material")).size(20.0).strong().color(tokens.text_strong));
     ui.label(
         RichText::new(tr("Build tileable materials from noises, patterns and filters, see them live in 2D and 3D, and export the maps for any engine."))
             .color(tokens.text_dim),

@@ -76,5 +76,5 @@ fn the_main_toolbar_and_the_plugin_manager_open_from_the_menus() {
 
     choose(&mut harness, "Tools", "Plugin Manager...");
     assert!(harness.state().ui.windows.plugin_manager);
-    assert!(harness.query_by_label_contains("MaterialCraft does not load plugins yet").is_some());
+    assert!(harness.query_by_label_contains("Fogbreak Material does not load plugins yet").is_some());
 }

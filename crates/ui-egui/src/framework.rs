@@ -83,11 +83,7 @@ pub fn install_headless(ctx: &egui::Context) {
 
 /// Who MaterialCraft is to the framework's dialogs (the update dialogs show its name and icon).
 pub(crate) fn host() -> Arc<Host> {
-    Arc::new(
-        Host::builder(AppInfo { id: "materialcraft", name: "MaterialCraft", version: materialcraft_engine::VERSION })
-            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.materialcraft.png"))
-            .build(),
-    )
+    Arc::new(Host::builder(AppInfo { id: "fogbreak-material", name: "Fogbreak Material", version: materialcraft_engine::VERSION }).build())
 }
 
 /// Preferences > Shortcuts assigns any chord to a node, so the runtime's F6 and Shift+F6 pane moves are unbound.

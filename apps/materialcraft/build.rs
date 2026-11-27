@@ -21,12 +21,8 @@ mod build_channel;
 
 use std::process::Command;
 
-const ICON: &str = "../../assets/app-icon/materialcraft.ico";
-
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-changed={ICON}");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/materialcraft-nightly.ico");
     println!("cargo:rustc-check-cfg=cfg(materialcraft_nightly_v1)");
     for var in [
         "MATERIALCRAFT_BUILD_CHANNEL",
@@ -105,18 +101,17 @@ fn windows_resources(nightly: bool, built_version: &str) {
     let name = std::env::var("CARGO_PKG_NAME").unwrap_or_else(|_| "materialcraft".into());
     let cli = name.ends_with("-cli");
     let description = if cli {
-        "MaterialCraft command-line tool"
+        "Fogbreak Material command-line tool"
     } else if nightly {
-        "MaterialCraft Nightly procedural material designer"
+        "Fogbreak Material Nightly procedural material designer"
     } else {
-        "MaterialCraft procedural material designer"
+        "Fogbreak Material procedural material designer"
     };
     let mut res = winresource::WindowsResource::new();
-    res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly && !cli { "MaterialCraft Nightly" } else { "MaterialCraft" })
+    res.set("ProductName", if nightly && !cli { "Fogbreak Material Nightly" } else { "Fogbreak Material" })
         .set("FileDescription", description)
-        .set("CompanyName", "Learning Machines LLC")
-        .set("LegalCopyright", "Copyright (c) the MaterialCraft contributors. MIT OR Apache-2.0.")
+        .set("CompanyName", "Fogbreak")
+        .set("LegalCopyright", "Copyright (c) the contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", &format!("{name}.exe"))
         .set("InternalName", &name);
     if nightly && !cli {

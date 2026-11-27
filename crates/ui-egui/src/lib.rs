@@ -64,9 +64,9 @@ mod window_controls;
 /// update prompt shows
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.materialcraft.png")),
-    accent: Some([0x17, 0x8a, 0x9c]),
-    ..craft_update::app::App::new("materialcraft", "MaterialCraft", "Procedural material design", "storytold/materialcraft")
+    icon_png: None,
+    accent: Some([0x08, 0x7f, 0x9c]),
+    ..craft_update::app::App::new("materialcraft", "Fogbreak Material", "Procedural material design", "fogbreak-platform/materialcraft")
 };
 
 pub use control::ControlRequest;

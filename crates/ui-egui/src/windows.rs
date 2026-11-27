@@ -141,7 +141,7 @@ fn about(app: &mut MaterialCraftApp, ctx: &egui::Context) {
     let identity = crate::os_window::identity();
     let nightly = identity == crate::os_window::LaunchIdentity::NightlyV1;
     let name = crate::os_window::name_for(identity);
-    modal(ctx, "about", tr("About MaterialCraft"), &mut open, vec2(400.0, 260.0), |ui| {
+    modal(ctx, "about", tr("About Fogbreak Material"), &mut open, vec2(400.0, 260.0), |ui| {
         let tk = Tokens::get(ui.ctx());
         ui.vertical_centered(|ui| {
             ui.label(RichText::new(name).size(22.0).strong().color(tk.accent));
@@ -153,13 +153,12 @@ fn about(app: &mut MaterialCraftApp, ctx: &egui::Context) {
             }
             ui.add_space(6.0);
             ui.label(tr("Node-based procedural materials, built in pure Rust."));
-            ui.label(tr("An open-source Crafting App by the ArtCraft team and community."));
+            ui.label(tr("Open-source procedural material design for Fogbreak."));
             ui.add_space(6.0);
-            ui.hyperlink_to("getartcraft.com/apps/materialcraft", "https://getartcraft.com/apps/materialcraft");
-            ui.hyperlink_to("discord.gg/artcraft", "https://discord.gg/artcraft");
+            ui.hyperlink_to("fogbreak.io", "https://fogbreak.io");
             if nightly {
                 // Opens only after a click. No diagnostics, paths or documents are sent automatically.
-                ui.hyperlink_to(tr("Report a problem"), "https://github.com/storytold/materialcraft/issues/new");
+                ui.hyperlink_to(tr("Report a problem"), "https://github.com/fogbreak-platform/materialcraft/issues/new");
             }
             ui.add_space(6.0);
             ui.label(RichText::new("MIT OR Apache-2.0").size(11.0).color(tk.text_dim));
@@ -218,7 +217,7 @@ pub fn console(app: &mut MaterialCraftApp, ui: &mut Ui) {
             ui.label(console_line(format!("node {}: {error}", id.0), tk.danger));
         }
         if placeholders > 0 {
-            let text = format!("{placeholders} {}", tr("placeholder node(s) stand in for nodes MaterialCraft doesn't have yet (see the warnings above)"));
+            let text = format!("{placeholders} {}", tr("placeholder node(s) stand in for nodes Fogbreak Material doesn't have yet (see the warnings above)"));
             ui.label(console_line(text, tk.warning));
         }
     });
@@ -276,12 +275,12 @@ pub fn function_summary(app: &mut MaterialCraftApp, ui: &mut Ui, node: NodeId, p
 pub const OPEN_EXTS: &[&str] = &["sbs", "mcraft", "mcmat"];
 
 pub(crate) fn package_filters(open: bool, archive: bool) -> Vec<(&'static str, &'static [&'static str])> {
-    let mut filters: Vec<(&str, &[&str])> = vec![("SBS XML Package (*.sbs)", &["sbs"]), ("MaterialCraft Project (*.mcraft)", &["mcraft"])];
+    let mut filters: Vec<(&str, &[&str])> = vec![("SBS XML Package (*.sbs)", &["sbs"]), ("Fogbreak Material Project (*.mcraft)", &["mcraft"])];
     if archive {
         filters.reverse();
     }
     if open {
-        filters.push(("MaterialCraft Material (*.mcmat)", &["mcmat"]));
+        filters.push(("Fogbreak Material Material (*.mcmat)", &["mcmat"]));
         filters.insert(0, ("All formats (*.sbs *.mcraft *.mcmat)", OPEN_EXTS));
     }
     filters
@@ -386,7 +385,7 @@ pub fn file_action(app: &mut MaterialCraftApp, ctx: &egui::Context, id: &str) ->
             }
             "file.sendToTextureCraft" => {
                 if app.run("file.sendToTextureCraft", json!({})).is_some() {
-                    app.toast(tr("Sent to TextureCraft: find it on the shelf under My smart materials"), false);
+                    app.toast(tr("Sent to Fogbreak Texture: find it on the shelf under My smart materials"), false);
                 }
                 true
             }

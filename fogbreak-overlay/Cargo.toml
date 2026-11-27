@@ -1,0 +1,29 @@
+[package]
+name = "fogbreak-material"
+description = "Fogbreak Material procedural material designer in the browser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "fogbreak-material"
+path = "src/main.rs"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+materialcraft-engine = { workspace = true }
+materialcraft-formats = { workspace = true }
+materialcraft-ui-egui = { workspace = true }
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "persistence"] }
+egui = { workspace = true }
+base64 = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "Location", "KeyboardEvent", "Event", "EventTarget", "AddEventListenerOptions", "CustomEvent", "CustomEventInit", "Storage", "Response", "RequestInit", "AbortController", "AbortSignal", "console"] }

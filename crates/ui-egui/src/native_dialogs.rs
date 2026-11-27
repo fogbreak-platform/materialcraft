@@ -106,7 +106,7 @@ pub(crate) fn export_log(app: &mut MaterialCraftApp) {
 fn log_for_export(session: &materialcraft_engine::Session) -> String {
     use std::fmt::Write as _;
 
-    let mut text = format!("MaterialCraft {}\nMessage details omitted to protect document names and paths.\n", materialcraft_engine::VERSION);
+    let mut text = format!("Fogbreak Material {}\nMessage details omitted to protect document names and paths.\n", materialcraft_engine::VERSION);
 
     // Raw Console messages can contain names and paths in platform-specific error formats
     for message in &session.log {
