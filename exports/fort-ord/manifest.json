@@ -1,0 +1,3658 @@
+{
+  "library": "Fort Ord Through Time: PBR surface materials",
+  "generator": "materialcraft-cli (fogbreak-platform/materialcraft fork); graphs built by exports/fort-ord/tools",
+  "licence": "original procedural output, CC0 1.0",
+  "licence_note": "Every map is original procedural output of the graphs in graphs/, made only from MaterialCraft atomic nodes and its bundled node library (MIT OR Apache-2.0); no photos, scans, bitmaps or AI image generators. Dedicated to the public domain under CC0 1.0.",
+  "conventions": {
+    "basecolor": "sRGB, 8-bit; RGBA only where alpha carries coverage",
+    "normal": "OpenGL / three.js convention: +X right, +Y up (green up)",
+    "orm": "R = ambient occlusion, G = roughness, B = metalness (glTF / three.js aoMap + roughnessMap + metalnessMap)",
+    "height": "16-bit grayscale; multiply by height_depth_m for metres of relief",
+    "tiling": "every map tiles seamlessly; meters_per_tile is the real-world width (and height) of one tile",
+    "three_js": "set texture.wrapS = texture.wrapT = RepeatWrapping and repeat = surface_size_m / meters_per_tile; basecolor.colorSpace = SRGBColorSpace, the others NoColorSpace"
+  },
+  "checks": {
+    "seams_2x2": "for each map and channel, the mean step across the right/left and top/bottom wrap edges divided by the largest mean step between neighbouring inner columns (rows); ok when <= 1.1 (the wrap is no harder than an edge already inside the tile, e.g. a joint on the border) or under 1/255",
+    "albedo": "luma percentiles of basecolor in sRGB 0-255; flagged below 12 or above 243"
+  },
+  "count": 36,
+  "materials": [
+    {
+      "name": "siding_white_fresh",
+      "category": "Wood siding",
+      "era": "1943",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.015,
+      "normal_intensity": 3.75,
+      "description": "1x6 drop (novelty) siding, 5-1/4 in (133 mm) exposure, 15 courses per 2.0 m tile, staggered butt joints; freshly painted white, sRGB ~215 (not pure white), semi-gloss.",
+      "files": [
+        {
+          "file": "siding_white_fresh/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "siding_white_fresh/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "siding_white_fresh/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "siding_white_fresh/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "siding_white_fresh/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/siding_white_fresh.sbs",
+      "graph_nodes": 46,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            217.5,
+            215.6,
+            208.5
+          ],
+          "luma_p0_5": 202.0,
+          "luma_p50": 215.3,
+          "luma_p99_5": 215.3,
+          "min": 194,
+          "max": 219
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.846,
+            "ratio_y": 0.955,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.123,
+            "ratio_y": 0.876,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.033,
+            "ratio_y": 0.943,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "siding_white_weathered",
+      "category": "Wood siding",
+      "era": "1943",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.015,
+      "normal_intensity": 3.75,
+      "description": "The same white drop siding after years of sun and fog: chalked matte paint, rain-washed streaks, grain telegraphing.",
+      "files": [
+        {
+          "file": "siding_white_weathered/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "siding_white_weathered/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "siding_white_weathered/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "siding_white_weathered/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "siding_white_weathered/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/siding_white_weathered.sbs",
+      "graph_nodes": 56,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            199.4,
+            196.2,
+            187.8
+          ],
+          "luma_p0_5": 178.3,
+          "luma_p50": 195.0,
+          "luma_p99_5": 204.3,
+          "min": 169,
+          "max": 212
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.51,
+            "ratio_y": 0.96,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.127,
+            "ratio_y": 0.855,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.034,
+            "ratio_y": 0.943,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "siding_white_peeling",
+      "category": "Wood siding",
+      "era": "1943",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.015,
+      "normal_intensity": 3.75,
+      "description": "White drop siding with paint failing along the grain, exposing silver-grey weathered wood; paint edges stand proud.",
+      "files": [
+        {
+          "file": "siding_white_peeling/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "siding_white_peeling/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "siding_white_peeling/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "siding_white_peeling/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "siding_white_peeling/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/siding_white_peeling.sbs",
+      "graph_nodes": 60,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            184.2,
+            180.7,
+            171.2
+          ],
+          "luma_p0_5": 124.3,
+          "luma_p50": 198.0,
+          "luma_p99_5": 203.0,
+          "min": 116,
+          "max": 208
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.442,
+            "ratio_y": 0.55,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.519,
+            "ratio_y": 0.922,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.078,
+            "ratio_y": 0.943,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "siding_cream_1967",
+      "category": "Wood siding",
+      "era": "1967",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.015,
+      "normal_intensity": 3.75,
+      "description": "Drop siding repainted 1960s cream, #E8E0C8 base, lightly weathered satin finish.",
+      "files": [
+        {
+          "file": "siding_cream_1967/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "siding_cream_1967/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "siding_cream_1967/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "siding_cream_1967/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "siding_cream_1967/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/siding_cream_1967.sbs",
+      "graph_nodes": 48,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            231.3,
+            223.2,
+            199.4
+          ],
+          "luma_p0_5": 204.0,
+          "luma_p50": 219.7,
+          "luma_p99_5": 219.7,
+          "min": 183,
+          "max": 233
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.84,
+            "ratio_y": 0.934,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.123,
+            "ratio_y": 0.876,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.033,
+            "ratio_y": 0.943,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "pine_boards_weathered",
+      "category": "Wood siding",
+      "era": "both",
+      "meters_per_tile": 2.1,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.012,
+      "normal_intensity": 2.857,
+      "description": "Unpainted 1x6 pine boards (140 mm face), 15 per 2.1 m tile with narrow gaps, weathered silver-grey with raised grain and checks.",
+      "files": [
+        {
+          "file": "pine_boards_weathered/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "pine_boards_weathered/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "pine_boards_weathered/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "pine_boards_weathered/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "pine_boards_weathered/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/pine_boards_weathered.sbs",
+      "graph_nodes": 56,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            132.7,
+            127.5,
+            116.5
+          ],
+          "luma_p0_5": 53.0,
+          "luma_p50": 131.0,
+          "luma_p99_5": 153.3,
+          "min": 41,
+          "max": 163
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.076,
+            "ratio_y": 0.022,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.216,
+            "ratio_y": 0.622,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.025,
+            "ratio_y": 0.008,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "tar_paper_roofing",
+      "category": "Roofing",
+      "era": "both",
+      "meters_per_tile": 1.73,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.006,
+      "normal_intensity": 2.89,
+      "description": "Near-black asphalt-saturated rolled roofing, 36 in rolls laid with 34 in (864 mm) exposure: two courses per 1.73 m tile, lap seams sealed with a bead of roofing cement; wrinkles, dust and sun-faded patches.",
+      "files": [
+        {
+          "file": "tar_paper_roofing/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "tar_paper_roofing/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "tar_paper_roofing/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "tar_paper_roofing/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "tar_paper_roofing/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/tar_paper_roofing.sbs",
+      "graph_nodes": 48,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            54.3,
+            51.7,
+            48.4
+          ],
+          "luma_p0_5": 32.3,
+          "luma_p50": 51.0,
+          "luma_p99_5": 72.3,
+          "min": 27,
+          "max": 79
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.55,
+            "ratio_y": 0.436,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.981,
+            "ratio_y": 0.407,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.74,
+            "ratio_y": 0.005,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "asphalt_shingle_green_1967",
+      "category": "Roofing",
+      "era": "1967",
+      "meters_per_tile": 1.524,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.008,
+      "normal_intensity": 2.625,
+      "description": "Green mineral-surfaced three-tab asphalt shingles (base ~#56704C), 12 in tabs and 5 in (127 mm) exposure: 5 tabs x 12 courses per 1.524 m tile, half-tab offset each course.",
+      "files": [
+        {
+          "file": "asphalt_shingle_green_1967/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "asphalt_shingle_green_1967/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "asphalt_shingle_green_1967/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "asphalt_shingle_green_1967/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "asphalt_shingle_green_1967/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/asphalt_shingle_green_1967.sbs",
+      "graph_nodes": 48,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            87.5,
+            108.8,
+            78.3
+          ],
+          "luma_p0_5": 50.3,
+          "luma_p50": 92.7,
+          "luma_p99_5": 112.3,
+          "min": 34,
+          "max": 129
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.276,
+            "ratio_y": 0.823,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.953,
+            "ratio_y": 0.809,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.051,
+            "ratio_y": 0.066,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "galvanized_corrugated_clean",
+      "category": "Roofing",
+      "era": "both",
+      "meters_per_tile": 0.95,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.013,
+      "normal_intensity": 4.561,
+      "description": "Galvanized corrugated steel sheet, 2-2/3 in (68 mm) pitch, 1/2 in deep: 14 corrugations per 0.95 m tile; zinc spangle and mild dulling.",
+      "files": [
+        {
+          "file": "galvanized_corrugated_clean/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "galvanized_corrugated_clean/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "galvanized_corrugated_clean/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "galvanized_corrugated_clean/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "galvanized_corrugated_clean/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/galvanized_corrugated_clean.sbs",
+      "graph_nodes": 34,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            180.2,
+            183.1,
+            182.9
+          ],
+          "luma_p0_5": 171.0,
+          "luma_p50": 183.0,
+          "luma_p99_5": 187.7,
+          "min": 168,
+          "max": 190
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.725,
+            "ratio_y": 0.719,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.798,
+            "ratio_y": 0.857,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.031,
+            "ratio_y": 0.892,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "galvanized_corrugated_rusted",
+      "category": "Roofing",
+      "era": "both",
+      "meters_per_tile": 0.95,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.013,
+      "normal_intensity": 4.561,
+      "description": "The same corrugated sheet after decades on the coast: zinc gone in patches, rust bleeding down the valleys.",
+      "files": [
+        {
+          "file": "galvanized_corrugated_rusted/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "galvanized_corrugated_rusted/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "galvanized_corrugated_rusted/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "galvanized_corrugated_rusted/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "galvanized_corrugated_rusted/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/galvanized_corrugated_rusted.sbs",
+      "graph_nodes": 51,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            144.7,
+            114.0,
+            98.2
+          ],
+          "luma_p0_5": 70.7,
+          "luma_p50": 116.7,
+          "luma_p99_5": 169.0,
+          "min": 32,
+          "max": 172
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.439,
+            "ratio_y": 0.494,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.585,
+            "ratio_y": 0.527,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 0.509,
+            "ratio_y": 0.703,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.076,
+            "ratio_y": 0.63,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "concrete_smooth",
+      "category": "Masonry",
+      "era": "both",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.003,
+      "normal_intensity": 0.75,
+      "description": "Steel-troweled concrete for foundations and sidewalks, aged grey, fine air voids; 2.0 m tile, no joints so it suits walls and walks.",
+      "files": [
+        {
+          "file": "concrete_smooth/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "concrete_smooth/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "concrete_smooth/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "concrete_smooth/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "concrete_smooth/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/concrete_smooth.sbs",
+      "graph_nodes": 38,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            158.8,
+            155.0,
+            147.2
+          ],
+          "luma_p0_5": 118.0,
+          "luma_p50": 155.7,
+          "luma_p99_5": 161.0,
+          "min": 100,
+          "max": 168
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.595,
+            "ratio_y": 0.703,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.627,
+            "ratio_y": 0.816,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.543,
+            "ratio_y": 0.717,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "concrete_stained",
+      "category": "Masonry",
+      "era": "both",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.003,
+      "normal_intensity": 0.75,
+      "description": "Aged concrete with water marks, rust drips and oil and soil stains.",
+      "files": [
+        {
+          "file": "concrete_stained/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "concrete_stained/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "concrete_stained/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "concrete_stained/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "concrete_stained/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/concrete_stained.sbs",
+      "graph_nodes": 57,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            150.2,
+            144.3,
+            134.8
+          ],
+          "luma_p0_5": 113.0,
+          "luma_p50": 144.0,
+          "luma_p99_5": 154.0,
+          "min": 94,
+          "max": 164
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.5,
+            "ratio_y": 0.68,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.622,
+            "ratio_y": 0.61,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.462,
+            "ratio_y": 0.504,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "concrete_cracked",
+      "category": "Masonry",
+      "era": "both",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.008,
+      "normal_intensity": 2.0,
+      "description": "Weathered concrete with a settlement-crack network, dirt packed in the cracks and spalled edges.",
+      "files": [
+        {
+          "file": "concrete_cracked/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "concrete_cracked/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "concrete_cracked/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "concrete_cracked/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "concrete_cracked/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/concrete_cracked.sbs",
+      "graph_nodes": 58,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            150.7,
+            145.9,
+            137.2
+          ],
+          "luma_p0_5": 110.3,
+          "luma_p50": 146.7,
+          "luma_p99_5": 152.7,
+          "min": 70,
+          "max": 161
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.666,
+            "ratio_y": 0.786,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.798,
+            "ratio_y": 0.895,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.593,
+            "ratio_y": 0.647,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "concrete_block",
+      "category": "Masonry",
+      "era": "both",
+      "meters_per_tile": 1.6256,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.012,
+      "normal_intensity": 3.691,
+      "description": "8x8x16 in concrete (cinder) block, 3/8 in mortar, running bond: 4 blocks x 8 courses per 1.626 m tile; tooled concave joints.",
+      "files": [
+        {
+          "file": "concrete_block/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "concrete_block/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "concrete_block/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "concrete_block/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "concrete_block/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/concrete_block.sbs",
+      "graph_nodes": 52,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            126.1,
+            123.7,
+            117.6
+          ],
+          "luma_p0_5": 103.3,
+          "luma_p50": 123.0,
+          "luma_p99_5": 166.7,
+          "min": 98,
+          "max": 184
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.109,
+            "ratio_y": 1.049,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.966,
+            "ratio_y": 1.024,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.033,
+            "ratio_y": 0.65,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "red_brick",
+      "category": "Masonry",
+      "era": "both",
+      "meters_per_tile": 1.2192,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.01,
+      "normal_intensity": 4.101,
+      "description": "Common red brick, 8 x 2-1/4 in with 3/8 in mortar (8 in = 3 courses), running bond: 6 bricks x 18 courses per 1.219 m tile.",
+      "files": [
+        {
+          "file": "red_brick/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "red_brick/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "red_brick/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "red_brick/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "red_brick/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/red_brick.sbs",
+      "graph_nodes": 57,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            140.3,
+            68.9,
+            50.8
+          ],
+          "luma_p0_5": 62.3,
+          "luma_p50": 87.0,
+          "luma_p99_5": 154.3,
+          "min": 35,
+          "max": 165
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.104,
+            "ratio_y": 0.733,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.975,
+            "ratio_y": 0.852,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.031,
+            "ratio_y": 0.121,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "asphalt_fresh",
+      "category": "Ground",
+      "era": "1967",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.004,
+      "normal_intensity": 1.0,
+      "description": "Fresh dense-graded asphalt paving: dark binder (sRGB ~45, not black) with 3/8-1/2 in aggregate barely showing; 2.0 m tile.",
+      "files": [
+        {
+          "file": "asphalt_fresh/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "asphalt_fresh/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "asphalt_fresh/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "asphalt_fresh/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "asphalt_fresh/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/asphalt_fresh.sbs",
+      "graph_nodes": 36,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            50.6,
+            49.2,
+            46.7
+          ],
+          "luma_p0_5": 45.7,
+          "luma_p50": 47.3,
+          "luma_p99_5": 77.3,
+          "min": 42,
+          "max": 85
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.512,
+            "ratio_y": 0.815,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.671,
+            "ratio_y": 0.741,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.454,
+            "ratio_y": 0.721,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "asphalt_worn",
+      "category": "Ground",
+      "era": "both",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.006,
+      "normal_intensity": 1.5,
+      "description": "Asphalt after years of traffic and sun: grey oxidised binder, exposed aggregate, oil drips.",
+      "files": [
+        {
+          "file": "asphalt_worn/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "asphalt_worn/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "asphalt_worn/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "asphalt_worn/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "asphalt_worn/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/asphalt_worn.sbs",
+      "graph_nodes": 48,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            105.2,
+            101.5,
+            95.0
+          ],
+          "luma_p0_5": 63.3,
+          "luma_p50": 80.3,
+          "luma_p99_5": 151.3,
+          "min": 58,
+          "max": 160
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.686,
+            "ratio_y": 0.9,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.773,
+            "ratio_y": 0.894,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.71,
+            "ratio_y": 0.88,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "asphalt_cracked",
+      "category": "Ground",
+      "era": "both",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.012,
+      "normal_intensity": 3.0,
+      "description": "Worn asphalt with block and alligator cracking, sand and dirt in the cracks.",
+      "files": [
+        {
+          "file": "asphalt_cracked/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "asphalt_cracked/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "asphalt_cracked/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "asphalt_cracked/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "asphalt_cracked/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/asphalt_cracked.sbs",
+      "graph_nodes": 56,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            108.8,
+            104.9,
+            98.3
+          ],
+          "luma_p0_5": 55.3,
+          "luma_p50": 100.3,
+          "luma_p99_5": 152.3,
+          "min": 34,
+          "max": 160
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.788,
+            "ratio_y": 0.777,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.727,
+            "ratio_y": 0.863,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.714,
+            "ratio_y": 0.757,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "dirt_road_rutted",
+      "category": "Ground",
+      "era": "both",
+      "meters_per_tile": 4.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.12,
+      "normal_intensity": 10.0,
+      "description": "Unpaved sandy-loam camp road: two wheel ruts 1.6 m apart (truck track) running along V, crowned centre, pebbles; 4.0 m tile.",
+      "files": [
+        {
+          "file": "dirt_road_rutted/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "dirt_road_rutted/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "dirt_road_rutted/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "dirt_road_rutted/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "dirt_road_rutted/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/dirt_road_rutted.sbs",
+      "graph_nodes": 58,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            147.7,
+            124.7,
+            94.1
+          ],
+          "luma_p0_5": 105.7,
+          "luma_p50": 122.3,
+          "luma_p99_5": 140.0,
+          "min": 77,
+          "max": 170
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.602,
+            "ratio_y": 0.749,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.636,
+            "ratio_y": 0.812,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.166,
+            "ratio_y": 0.464,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "parade_ground_packed",
+      "category": "Ground",
+      "era": "both",
+      "meters_per_tile": 4.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.01,
+      "normal_intensity": 1.25,
+      "description": "Packed tan sandy parade ground, rolled flat and drilled on: fine grit, small pebbles, faint boot scuffs; 4.0 m tile.",
+      "files": [
+        {
+          "file": "parade_ground_packed/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "parade_ground_packed/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "parade_ground_packed/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "parade_ground_packed/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "parade_ground_packed/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/parade_ground_packed.sbs",
+      "graph_nodes": 49,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            184.5,
+            162.6,
+            128.0
+          ],
+          "luma_p0_5": 151.7,
+          "luma_p50": 158.0,
+          "luma_p99_5": 170.0,
+          "min": 116,
+          "max": 196
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.697,
+            "ratio_y": 0.655,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.697,
+            "ratio_y": 0.642,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.59,
+            "ratio_y": 0.481,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "sand_dune_loose",
+      "category": "Ground",
+      "era": "both",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.03,
+      "normal_intensity": 7.5,
+      "description": "Loose pale Monterey Bay dune sand with wind ripples ~10 cm apart (20 per 2.0 m tile), asymmetric ripple profile, sparse dark grains.",
+      "files": [
+        {
+          "file": "sand_dune_loose/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "sand_dune_loose/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "sand_dune_loose/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "sand_dune_loose/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "sand_dune_loose/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/sand_dune_loose.sbs",
+      "graph_nodes": 40,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            199.1,
+            183.5,
+            151.0
+          ],
+          "luma_p0_5": 135.7,
+          "luma_p50": 179.3,
+          "luma_p99_5": 186.0,
+          "min": 116,
+          "max": 207
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.765,
+            "ratio_y": 0.859,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.879,
+            "ratio_y": 0.807,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.877,
+            "ratio_y": 0.819,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "sand_beach_wet",
+      "category": "Ground",
+      "era": "both",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.008,
+      "normal_intensity": 2.0,
+      "description": "Wet beach sand below the swash line: darker, smoothed, with a thin glossy water film in the low spots and faint swash marks.",
+      "files": [
+        {
+          "file": "sand_beach_wet/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "sand_beach_wet/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "sand_beach_wet/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "sand_beach_wet/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "sand_beach_wet/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/sand_beach_wet.sbs",
+      "graph_nodes": 37,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            126.5,
+            113.4,
+            91.3
+          ],
+          "luma_p0_5": 88.7,
+          "luma_p50": 110.7,
+          "luma_p99_5": 120.3,
+          "min": 73,
+          "max": 140
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.594,
+            "ratio_y": 0.767,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.855,
+            "ratio_y": 0.888,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.873,
+            "ratio_y": 0.934,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "grass_dry_ground",
+      "category": "Ground",
+      "era": "both",
+      "meters_per_tile": 2.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.04,
+      "normal_intensity": 10.0,
+      "description": "Summer-dry California annual grass flattened over sandy soil: tangled straw blades in random directions, bare patches.",
+      "files": [
+        {
+          "file": "grass_dry_ground/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "grass_dry_ground/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "grass_dry_ground/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "grass_dry_ground/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "grass_dry_ground/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/grass_dry_ground.sbs",
+      "graph_nodes": 89,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            140.7,
+            120.8,
+            84.4
+          ],
+          "luma_p0_5": 95.0,
+          "luma_p50": 114.0,
+          "luma_p99_5": 147.0,
+          "min": 69,
+          "max": 189
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.629,
+            "ratio_y": 0.615,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.846,
+            "ratio_y": 0.879,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.587,
+            "ratio_y": 0.573,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "pine_floorboards",
+      "category": "Interiors",
+      "era": "both",
+      "meters_per_tile": 1.98,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.004,
+      "normal_intensity": 1.01,
+      "description": "1x4 tongue-and-groove pine flooring, 3-1/4 in (82.5 mm) face: 24 boards per 1.98 m tile, staggered joints, oiled and waxed, amber with darker latewood, worn traffic paths.",
+      "files": [
+        {
+          "file": "pine_floorboards/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "pine_floorboards/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "pine_floorboards/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "pine_floorboards/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "pine_floorboards/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/pine_floorboards.sbs",
+      "graph_nodes": 43,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            155.5,
+            112.9,
+            69.1
+          ],
+          "luma_p0_5": 89.7,
+          "luma_p50": 113.7,
+          "luma_p99_5": 129.0,
+          "min": 28,
+          "max": 176
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.225,
+            "ratio_y": 0.055,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.33,
+            "ratio_y": 0.462,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.032,
+            "ratio_y": 0.014,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "linoleum_tile_1960s",
+      "category": "Interiors",
+      "era": "1967",
+      "meters_per_tile": 1.8288,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.0015,
+      "normal_intensity": 0.82,
+      "description": "9x9 in (229 mm) resilient floor tiles of the 1950s-60s in a two-colour checkerboard (marbled beige and grey-green): 8 x 8 tiles per 1.829 m tile; waxed, scuffed, dirt in the joints.",
+      "files": [
+        {
+          "file": "linoleum_tile_1960s/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "linoleum_tile_1960s/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "linoleum_tile_1960s/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "linoleum_tile_1960s/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "linoleum_tile_1960s/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/linoleum_tile_1960s.sbs",
+      "graph_nodes": 51,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            173.3,
+            171.7,
+            149.3
+          ],
+          "luma_p0_5": 134.3,
+          "luma_p50": 158.8,
+          "luma_p99_5": 189.7,
+          "min": 122,
+          "max": 207
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.97,
+            "ratio_y": 0.997,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.961,
+            "ratio_y": 0.988,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "painted_plywood",
+      "category": "Interiors",
+      "era": "both",
+      "meters_per_tile": 2.4384,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.003,
+      "normal_intensity": 0.615,
+      "description": "Fir plywood panels, 4 x 8 ft, painted pale institutional grey-green (flat enamel): two sheet widths per 2.438 m tile, sheet joints at the tile edges and centre, rotary-cut grain telegraphing through the paint.",
+      "files": [
+        {
+          "file": "painted_plywood/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "painted_plywood/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "painted_plywood/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "painted_plywood/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "painted_plywood/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/painted_plywood.sbs",
+      "graph_nodes": 38,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            169.9,
+            178.7,
+            154.9
+          ],
+          "luma_p0_5": 163.7,
+          "luma_p50": 168.0,
+          "luma_p99_5": 170.0,
+          "min": 149,
+          "max": 181
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.693,
+            "ratio_y": 0.846,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.651,
+            "ratio_y": 0.989,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.146,
+            "ratio_y": 0.876,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "canvas_tent_od",
+      "category": "Fabrics",
+      "era": "both",
+      "meters_per_tile": 0.5,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.002,
+      "normal_intensity": 2.0,
+      "description": "Olive-drab cotton duck tent canvas (OD shade 7 family), plain weave ~1.6 mm thread pitch (about 320 threads per 0.5 m tile), sun-faded patches, water marks and mildew specks.",
+      "files": [
+        {
+          "file": "canvas_tent_od/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "canvas_tent_od/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "canvas_tent_od/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "canvas_tent_od/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "canvas_tent_od/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/canvas_tent_od.sbs",
+      "graph_nodes": 61,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            97.1,
+            94.0,
+            68.2
+          ],
+          "luma_p0_5": 69.0,
+          "luma_p50": 87.0,
+          "luma_p99_5": 95.0,
+          "min": 48,
+          "max": 110
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.493,
+            "ratio_y": 0.498,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.999,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.412,
+            "ratio_y": 0.615,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "canvas_truck_cover_od",
+      "category": "Fabrics",
+      "era": "both",
+      "meters_per_tile": 0.5,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.002,
+      "normal_intensity": 2.0,
+      "description": "Heavier olive-drab duck for truck bows and covers: greener OD, road dust settled in the folds, grease smudges.",
+      "files": [
+        {
+          "file": "canvas_truck_cover_od/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "canvas_truck_cover_od/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "canvas_truck_cover_od/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "canvas_truck_cover_od/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "canvas_truck_cover_od/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/canvas_truck_cover_od.sbs",
+      "graph_nodes": 59,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            90.3,
+            93.0,
+            63.0
+          ],
+          "luma_p0_5": 77.0,
+          "luma_p50": 82.0,
+          "luma_p99_5": 86.3,
+          "min": 52,
+          "max": 101
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.486,
+            "ratio_y": 0.528,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.909,
+            "ratio_y": 0.99,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.409,
+            "ratio_y": 0.654,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "cotton_duck_sack",
+      "category": "Fabrics",
+      "era": "both",
+      "meters_per_tile": 0.5,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.0015,
+      "normal_intensity": 1.5,
+      "description": "Natural unbleached cotton duck for laundry and mail sacks, plain weave, slightly soiled with handling grime.",
+      "files": [
+        {
+          "file": "cotton_duck_sack/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "cotton_duck_sack/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "cotton_duck_sack/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "cotton_duck_sack/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "cotton_duck_sack/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/cotton_duck_sack.sbs",
+      "graph_nodes": 57,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            198.1,
+            188.3,
+            163.7
+          ],
+          "luma_p0_5": 175.3,
+          "luma_p50": 183.7,
+          "luma_p99_5": 187.0,
+          "min": 135,
+          "max": 203
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.473,
+            "ratio_y": 0.526,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.972,
+            "ratio_y": 0.999,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.411,
+            "ratio_y": 0.615,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "burlap_sandbag",
+      "category": "Fabrics",
+      "era": "1943",
+      "meters_per_tile": 0.3,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.004,
+      "normal_intensity": 6.667,
+      "description": "Coarse open-weave jute burlap for sandbags, ~2.5 mm thread pitch (about 120 threads per 0.3 m tile), hairy fibres, sand showing through the gaps and dusted on top.",
+      "files": [
+        {
+          "file": "burlap_sandbag/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "burlap_sandbag/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "burlap_sandbag/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "burlap_sandbag/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "burlap_sandbag/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/burlap_sandbag.sbs",
+      "graph_nodes": 65,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            148.3,
+            126.3,
+            88.9
+          ],
+          "luma_p0_5": 94.7,
+          "luma_p50": 122.7,
+          "luma_p99_5": 145.0,
+          "min": 59,
+          "max": 171
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.139,
+            "ratio_y": 0.42,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.892,
+            "ratio_y": 0.754,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.301,
+            "ratio_y": 0.624,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "wool_blanket_od",
+      "category": "Fabrics",
+      "era": "both",
+      "meters_per_tile": 0.5,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.002,
+      "normal_intensity": 2.0,
+      "description": "Olive-drab wool blanket, felted weave hidden under a fuzzy nap, pilling and lint.",
+      "files": [
+        {
+          "file": "wool_blanket_od/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "wool_blanket_od/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "wool_blanket_od/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "wool_blanket_od/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "wool_blanket_od/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/wool_blanket_od.sbs",
+      "graph_nodes": 57,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            88.4,
+            84.2,
+            60.8
+          ],
+          "luma_p0_5": 69.0,
+          "luma_p50": 78.0,
+          "luma_p99_5": 89.0,
+          "min": 52,
+          "max": 101
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.518,
+            "ratio_y": 0.732,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.649,
+            "ratio_y": 0.785,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.444,
+            "ratio_y": 0.7,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "od_painted_steel",
+      "category": "Metal and glass",
+      "era": "both",
+      "meters_per_tile": 1.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.0005,
+      "normal_intensity": 0.667,
+      "description": "Olive-drab lusterless enamel on vehicle sheet steel (approx. FS 34087), fine spray texture, road dust; 1.0 m tile.",
+      "files": [
+        {
+          "file": "od_painted_steel/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "od_painted_steel/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "od_painted_steel/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "od_painted_steel/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "od_painted_steel/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/od_painted_steel.sbs",
+      "graph_nodes": 29,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            87.9,
+            92.9,
+            61.7
+          ],
+          "luma_p0_5": 79.0,
+          "luma_p50": 81.0,
+          "luma_p99_5": 83.0,
+          "min": 59,
+          "max": 97
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 1.017,
+            "ratio_y": 0.977,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.019,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.716,
+            "ratio_y": 0.783,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "od_painted_steel_chipped",
+      "category": "Metal and glass",
+      "era": "both",
+      "meters_per_tile": 1.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.001,
+      "normal_intensity": 1.0,
+      "description": "The same olive-drab steel, chipped through to red-oxide primer and bare steel, with rust blooms at the chips.",
+      "files": [
+        {
+          "file": "od_painted_steel_chipped/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "od_painted_steel_chipped/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "od_painted_steel_chipped/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "od_painted_steel_chipped/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "od_painted_steel_chipped/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/od_painted_steel_chipped.sbs",
+      "graph_nodes": 55,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            90.4,
+            92.0,
+            62.2
+          ],
+          "luma_p0_5": 73.7,
+          "luma_p50": 81.0,
+          "luma_p99_5": 115.0,
+          "min": 42,
+          "max": 122
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.272,
+            "ratio_y": 0.403,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.22,
+            "ratio_y": 0.453,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 0.226,
+            "ratio_y": 0.436,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.197,
+            "ratio_y": 0.389,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "galvanized_steel_can",
+      "category": "Metal and glass",
+      "era": "both",
+      "meters_per_tile": 0.6,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.002,
+      "normal_intensity": 1.667,
+      "description": "Hot-dip galvanized sheet for garbage cans: large zinc spangle, dulled grey patina, scuffs and dents; 0.6 m tile.",
+      "files": [
+        {
+          "file": "galvanized_steel_can/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "galvanized_steel_can/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "galvanized_steel_can/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "galvanized_steel_can/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "galvanized_steel_can/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/galvanized_steel_can.sbs",
+      "graph_nodes": 41,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            177.5,
+            180.4,
+            179.3
+          ],
+          "luma_p0_5": 174.7,
+          "luma_p50": 179.3,
+          "luma_p99_5": 182.3,
+          "min": 159,
+          "max": 184
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.624,
+            "ratio_y": 0.573,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.746,
+            "ratio_y": 0.673,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.425,
+            "ratio_y": 0.155,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "rusty_steel",
+      "category": "Metal and glass",
+      "era": "both",
+      "meters_per_tile": 1.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.004,
+      "normal_intensity": 2.0,
+      "description": "Heavily rusted mild steel plate: dark brown scale, orange bloom, pitting and flaking, a few spots of bare metal.",
+      "files": [
+        {
+          "file": "rusty_steel/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "sRGB 8-bit RGB"
+        },
+        {
+          "file": "rusty_steel/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "rusty_steel/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "rusty_steel/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "rusty_steel/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/rusty_steel.sbs",
+      "graph_nodes": 46,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            124.1,
+            72.6,
+            42.3
+          ],
+          "luma_p0_5": 50.7,
+          "luma_p50": 80.0,
+          "luma_p99_5": 105.0,
+          "min": 25,
+          "max": 164
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.787,
+            "ratio_y": 0.9,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 0.598,
+            "ratio_y": 0.751,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 0.772,
+            "ratio_y": 0.851,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.491,
+            "ratio_y": 0.627,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "chain_link_mesh",
+      "category": "Metal and glass",
+      "era": "both",
+      "meters_per_tile": 0.5747,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.004,
+      "normal_intensity": 3.48,
+      "description": "Galvanized chain-link fence, 2 in (50.8 mm) diamond, 9-gauge (3.8 mm) wire: 8 x 8 diamonds per 0.575 m tile. RGBA basecolor: alpha is the wire (cut-out).",
+      "files": [
+        {
+          "file": "chain_link_mesh/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "description": "sRGB 8-bit RGBA (alpha = coverage)"
+        },
+        {
+          "file": "chain_link_mesh/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "chain_link_mesh/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "chain_link_mesh/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "chain_link_mesh/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/chain_link_mesh.sbs",
+      "graph_nodes": 34,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            154.7,
+            157.0,
+            155.4
+          ],
+          "luma_p0_5": 145.7,
+          "luma_p50": 155.7,
+          "luma_p99_5": 163.7,
+          "min": 134,
+          "max": 165
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.761,
+            "ratio_y": 0.623,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 1.0,
+            "ratio_y": 0.998,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.04,
+            "ratio_y": 0.04,
+            "ok": true
+          }
+        }
+      }
+    },
+    {
+      "name": "window_glass_dirty",
+      "category": "Metal and glass",
+      "era": "both",
+      "meters_per_tile": 1.0,
+      "tile_size_px": 1024,
+      "height_depth_m": 0.0005,
+      "normal_intensity": 0.5,
+      "description": "Old drawn window glass, slightly wavy, with dust film, rain-spot rings and streaks. RGBA basecolor: RGB is the tint, alpha the coverage (low for clean glass, higher where dirty); roughness rises with dirt.",
+      "files": [
+        {
+          "file": "window_glass_dirty/basecolor.png",
+          "map": "basecolor",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "description": "sRGB 8-bit RGBA (alpha = coverage)"
+        },
+        {
+          "file": "window_glass_dirty/normal.png",
+          "map": "normal",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "tangent-space normal, OpenGL convention (+Y up), 8-bit RGB"
+        },
+        {
+          "file": "window_glass_dirty/orm.png",
+          "map": "orm",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "description": "R ambient occlusion, G roughness, B metalness; linear 8-bit RGB"
+        },
+        {
+          "file": "window_glass_dirty/height.png",
+          "map": "height",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "I;16",
+          "description": "16-bit grayscale, 0 = lowest, 1 = highest (see height_depth_m)"
+        },
+        {
+          "file": "window_glass_dirty/preview.png",
+          "map": "preview",
+          "size": [
+            384,
+            384
+          ],
+          "mode": "RGB",
+          "description": "lit preview from materialcraft-cli render --scene sphere --hq (not a texture)"
+        }
+      ],
+      "graph": "graphs/window_glass_dirty.sbs",
+      "graph_nodes": 32,
+      "licence": "original procedural output, CC0 1.0",
+      "checks": {
+        "albedo": {
+          "mean_srgb": [
+            174.3,
+            177.2,
+            168.1
+          ],
+          "luma_p0_5": 146.0,
+          "luma_p50": 172.7,
+          "luma_p99_5": 201.0,
+          "min": 127,
+          "max": 206
+        },
+        "seams_2x2": {
+          "basecolor": {
+            "ratio_x": 0.483,
+            "ratio_y": 0.627,
+            "ok": true
+          },
+          "normal": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "orm": {
+            "ratio_x": 1.0,
+            "ratio_y": 1.0,
+            "ok": true
+          },
+          "height": {
+            "ratio_x": 0.826,
+            "ratio_y": 0.935,
+            "ok": true
+          }
+        }
+      }
+    }
+  ],
+  "problems": []
+}

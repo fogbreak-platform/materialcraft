@@ -40,22 +40,26 @@ def repack(path):
         a = np.asarray(im)
         if (a[..., 3] == 255).all():
             im = im.convert("RGB")
-    im.save(path, optimize=True)
+    tmp = path + ".tmp"
+    im.save(tmp, format="PNG", optimize=True)
+    os.replace(tmp, path)  # never leave a half-written map behind
     return im.mode
 
 
 def seam(arr):
-    """max over channels of (step across the wrap) / (typical step inside), for x and y"""
+    """Compare the step across each wrap edge with the steps between neighbouring columns (rows) inside the
+    map, per channel. Ratio = wrap step / largest inner column (row) step: <= 1 means the edge is no harder
+    than an edge that is already inside the tile (e.g. a joint that happens to sit on the border)."""
     if arr.ndim == 2:
         arr = arr[..., None]
     arr = arr[..., :3] if arr.shape[-1] >= 3 else arr
-    inner_x = np.abs(np.diff(arr, axis=1)).mean(axis=(0, 1))
-    inner_y = np.abs(np.diff(arr, axis=0)).mean(axis=(0, 1))
+    cols = np.abs(np.diff(arr, axis=1)).mean(axis=0)  # (w-1, c): mean step at each inner column boundary
+    rows_ = np.abs(np.diff(arr, axis=0)).mean(axis=1)  # (h-1, c)
     wrap_x = np.abs(arr[:, 0] - arr[:, -1]).mean(axis=0)
     wrap_y = np.abs(arr[0] - arr[-1]).mean(axis=0)
-    eps = 1e-4
-    rx = float(np.max((wrap_x + eps) / (inner_x + eps)))
-    ry = float(np.max((wrap_y + eps) / (inner_y + eps)))
+    eps = 1e-3
+    rx = float(np.max((wrap_x + eps) / (cols.max(axis=0) + eps)))
+    ry = float(np.max((wrap_y + eps) / (rows_.max(axis=0) + eps)))
     return round(rx, 3), round(ry, 3), float(np.max(wrap_x)), float(np.max(wrap_y))
 
 
@@ -96,7 +100,7 @@ def main():
             mode = repack(p)
             arr, im = load(p)
             rx, ry, wx, wy = seam(arr)
-            ok = (rx < 3.0 or wx < 0.02) and (ry < 3.0 or wy < 0.02)
+            ok = (rx <= 1.1 or wx < 0.004) and (ry <= 1.1 or wy < 0.004)
             seams[f] = {"ratio_x": rx, "ratio_y": ry, "ok": bool(ok)}
             if not ok:
                 problems.append(f"{name}/{f}: possible seam (x {rx}, y {ry})")
@@ -112,7 +116,6 @@ def main():
         bj = os.path.join(d, ".build.json")
         if os.path.exists(bj):
             build = json.load(open(bj))
-            os.remove(bj)
         pv = preview(name)
         if pv:
             files.append({"file": f"{name}/preview.png", "map": "preview", "size": [384, 384], "mode": "RGB",
@@ -153,6 +156,12 @@ def main():
             "three_js": "set texture.wrapS = texture.wrapT = RepeatWrapping and repeat = surface_size_m / meters_per_tile; "
                         "basecolor.colorSpace = SRGBColorSpace, the others NoColorSpace",
         },
+        "checks": {
+            "seams_2x2": "for each map and channel, the mean step across the right/left and top/bottom wrap edges divided by "
+                         "the largest mean step between neighbouring inner columns (rows); ok when <= 1.1 (the wrap is no "
+                         "harder than an edge already inside the tile, e.g. a joint on the border) or under 1/255",
+            "albedo": "luma percentiles of basecolor in sRGB 0-255; flagged below 12 or above 243",
+        },
         "count": len(entries),
         "materials": entries,
         "problems": problems,
@@ -160,6 +169,10 @@ def main():
     with open(os.path.join(ROOT, "manifest.json"), "w") as f:
         json.dump(manifest, f, indent=2)
     contact_sheet(entries)
+    for e in entries:  # build notes are folded into the manifest; drop them only once it is written
+        bj = os.path.join(ROOT, e["name"], ".build.json")
+        if os.path.exists(bj):
+            os.remove(bj)
     print("problems:", json.dumps(problems, indent=1))
 
 

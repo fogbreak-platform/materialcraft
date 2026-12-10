@@ -59,10 +59,24 @@ def material(name, era, meters, depth_m, category, notes):
 
 
 def n(g, entry, seed=None, **p):
+    # perlin, gaussian and crystal noise stop tiling (or go flat) above scale 32 in this library:
+    # make finer noise by tiling a coarser one k x k with an integer transform, which stays seamless
+    k = 1
+    if entry in (PERLIN, GAUSS, CRYSTAL) and p.get("scale", 0) > 32:
+        k = -(-int(p["scale"]) // 32)
+        p = dict(p, scale=int(round(p["scale"] / k)))
     nid = g.lib(entry, **p)
     if seed is not None:
         g.base(nid, "randomseed", seed)
-    return nid
+    return g.xform(nid, float(k), float(k)) if k > 1 else nid
+
+
+def fbm(g, seed=0):
+    """tileable fractal noise (stands in for Fractal sum 3, which does not tile at its defaults)"""
+    a = n(g, CLOUDS2, seed=seed, scale=2)
+    b = n(g, PERLIN, seed=seed + 1, scale=8)
+    c = n(g, PERLIN, seed=seed + 2, scale=24)
+    return g.blend(sc(g, c, 0.4, 0.6), g.blend(sc(g, b, 0.3, 0.7), a, "overlay", opacity=0.6), "overlay", opacity=0.5)
 
 
 def cells(g, scale_, seed=None):
@@ -212,11 +226,26 @@ def cracks(g, scale_=6, width=0.06, seed=0, amount=0.5, warp=3.0, radius=4.0):
 
 
 def weave(g, threads, gap=0.12, shape=0.55):
-    """plain weave: about `threads` threads per tile each way (weave generator tiled by an integer transform)"""
-    cells = 20
-    w = n(g, WEAVE, tile_x=cells, tile_y=cells, weave=2, shape=shape, gap=[gap, gap])
-    rep = max(1, round(threads / (2 * cells)))
-    return g.xform(w, sx=float(rep), sy=float(rep)) if rep > 1 else w
+    """plain weave, `threads` threads per tile each way (rounded to even), 0 in the gaps, 1 on a thread crown.
+    Warp runs along y, weft along x; each passes over then under alternate crossings (smooth checker of bumps)."""
+    rep = max(1, int(round(threads / 40.0)))  # build ~40 threads and repeat the tile (cheap, still seamless)
+    N = max(2, int(round(threads / rep / 2.0)) * 2)
+    lo = min(0.45, gap / 2.0)
+    s = 0.15 + 0.3 * shape  # fuller (flatter-topped) threads for larger shape
+    prof = [(0.0, 0.0), (lo, 0.0), (min(0.49, lo + s), 0.8), (0.5, 1.0), (max(0.51, 1.0 - lo - s), 0.8), (1.0 - lo, 0.0), (1.0, 0.0)]
+    bx = curve(g, ramp(g, N, horizontal=True), prof)  # across the warp threads
+    by = curve(g, ramp(g, N), prof)  # across the weft threads
+    # smooth checker of the crossings: 1 - |a - b| for triangle waves a(x), b(y) of period two threads
+    tri = [(0.0, 0.5), (0.25, 0.0), (0.75, 1.0), (1.0, 0.5)]
+    ta = curve(g, ramp(g, N // 2, horizontal=True), tri)
+    tb = curve(g, ramp(g, N // 2), tri)
+    d = g.blend(ta, tb, "difference")
+    cw = curve(g, d, [(0.0, 1.0), (0.25, 0.9), (0.75, 0.1), (1.0, 0.0)])  # 1 where the warp passes over
+    cf = inv(g, cw)
+    warp = mul(g, bx, sc(g, cw, 0.35, 1.0))
+    weft = mul(g, by, sc(g, cf, 0.35, 1.0))
+    w = g.blend(warp, weft, "max")
+    return g.xform(w, float(rep), float(rep)) if rep > 1 else w
 
 
 # ---------------------------------------------------------------------------------------------
@@ -271,7 +300,7 @@ def siding_white_peeling(g):
     base, h, r, bd, gr, big, prof = siding(g, "#cfccc3", "#8a8579", "peeling")
     patches = remap(g, n(g, CLOUDS2, seed=4, scale=2), 0.3, 0.8)
     peel_src = g.blend(sc(g, gr, 0.0, 0.25), sc(g, patches, 0.0, 0.75), "add")
-    peel = thresh(g, peel_src, 0.6, 0.03)  # 1 = bare wood, in patches with edges ragged along the grain
+    peel = thresh(g, peel_src, 0.82, 0.015)  # 1 = bare wood (~30%), in patches with edges ragged along the grain
     wood = g.gmap(gr, [(0, "#6c6860"), (0.55, "#8c887e"), (1, "#a39e93")])
     base = over(g, wood, base, peel)
     h = sub(g, sc(g, peel, 0.0, 0.05), add(g, sc(g, gr, 0.0, 0.04), h))  # bare wood sits below the paint
@@ -290,8 +319,11 @@ def siding_cream_1967(g):
           "Unpainted 1x6 pine boards (140 mm face), 15 per 2.1 m tile with narrow gaps, weathered silver-grey with raised grain and checks.")
 def pine_boards_weathered(g):
     N = 15
-    gap, bd = rows(g, N, seed=23, gap=0.002)
+    butt, bd = rows(g, N, seed=23, gap=0.002)
     r_ = ramp(g, N)
+    # ~6 mm gap between rows of 140 mm boards
+    rowgap = curve(g, r_, [(0.0, 0.0), (0.02, 0.0), (0.03, 1.0), (0.97, 1.0), (0.98, 0.0), (1.0, 0.0)])
+    gap = mul(g, butt, rowgap)
     edge = curve(g, r_, [(0.0, 0.6), (0.04, 0.95), (0.5, 1.0), (0.96, 0.95), (1.0, 0.6)])  # eased board edges
     gr = wood_grain(g, N, bd, seed=8, strength=8.0)
     chk = thresh(g, n(g, ANISO, seed=9, X_Amount=2, Y_Amount=90, smoothness=0.0, disorder=0.4), 0.94, 0.02)
@@ -382,7 +414,7 @@ def galvanized_corrugated_rusted(g):
     rust_src = mul(g, n(g, G_RUST), sc(g, inv(g, w), 0.55, 1.0))
     rust_src = mul(g, rust_src, inv(g, n(g, G_LEAKS, drip_length=110.0)))
     rust = thresh(g, inv(g, rust_src), 0.66, 0.1)  # 1 = rusted
-    flake = n(g, FSUM3)
+    flake = fbm(g, seed=30)
     h = add(g, sc(g, mul(g, rust, flake), 0.0, 0.03), w)
     v = g.blend(sc(g, sp, 0.4, 0.6), sc(g, big, 0.35, 0.65), "overlay")
     zinc = g.gmap(v, [(0, "#8f9291"), (0.5, "#a2a5a4"), (1, "#b2b4b3")])
@@ -423,11 +455,11 @@ def concrete_smooth(g):
 def concrete_stained(g):
     base, h, r, big, gc = concrete_base(g, "#9d988f", seed=10)
     moist = n(g, MOIST, seed=3)
-    base = tint(g, base, "#78736a", remap(g, inv(g, moist), 0.45, 0.85), 0.6)
-    base = tint(g, base, "#7c5a3d", thresh(g, inv(g, n(g, G_LEAKS, drip_length=80.0)), 0.6, 0.15), 0.35)
-    oil = mul(g, thresh(g, n(g, LIQUID, seed=2), 0.88, 0.06), remap(g, n(g, GAUSS, seed=5, scale=32), 0.2, 0.9))
-    base = tint(g, base, "#57534d", oil, 0.4)
-    r = over(g, g.gray(0.55), r, oil, 0.6)
+    base = tint(g, base, "#7d786f", remap(g, inv(g, moist), 0.6, 0.95), 0.35)
+    base = tint(g, base, "#85735f", thresh(g, inv(g, n(g, G_LEAKS, drip_length=80.0)), 0.75, 0.1), 0.25)
+    oil = g.blur(thresh(g, g.warp(cells(g, 12, seed=7), n(g, PERLIN, seed=8, scale=16), 2.0), 0.975, 0.01), 3.0)  # a few oil drips
+    base = tint(g, base, "#5d5953", oil, 0.3)
+    r = over(g, g.gray(0.6), r, oil, 0.4)
     return finish(g, base, h, r, 0.0, 0.003, 2.0, ao_radius=3.0, ao_strength=0.08, ao_floor=0.6)
 
 
@@ -516,7 +548,7 @@ def asphalt_fresh(g):
           "Asphalt after years of traffic and sun: grey oxidised binder, exposed aggregate, oil drips.")
 def asphalt_worn(g):
     base, h, r, big, st = asphalt(g, "worn", seed=11)
-    oil = mul(g, thresh(g, n(g, LIQUID, seed=4), 0.88, 0.06), remap(g, n(g, GAUSS, seed=6, scale=32), 0.2, 0.9))
+    oil = g.blur(thresh(g, g.warp(cells(g, 10, seed=9), n(g, PERLIN, seed=10, scale=16), 2.0), 0.965, 0.01), 3.0)  # drips from parked trucks
     base = tint(g, base, "#2f2e2b", oil, 0.5)
     base = tint(g, base, "#686458", remap(g, big, 0.7, 1.0), 0.3)
     r = over(g, g.gray(0.6), r, oil, 0.7)
@@ -612,17 +644,26 @@ def sand_beach_wet(g):
           "Summer-dry California annual grass flattened over sandy soil: tangled straw blades in random directions, bare patches.")
 def grass_dry_ground(g):
     base, hs, big, fine, peb = soil(g, "#8e7c5f", "#75644b", "#5a4c39", seed=17)
-    b1 = remap(g, strands(g, seed=1, warp=14.0, count=120), 0.6, 1.0)
-    b2 = remap(g, strands(g, seed=5, warp=20.0, count=80), 0.6, 1.0)
-    blades = g.blend(b1, b2, "max")
-    cover = thresh(g, n(g, CLOUDS2, seed=4, scale=3), 0.38, 0.12)
+    blades = None
+    # thin straw blades ~10-25 cm long, ~2-4 mm wide, lying in four directions; integer matrices keep the tile seamless
+    for i, mat in enumerate([None, [0.0, -1.0, 1.0, 0.0], [1.0, 1.0, 0.0, 1.0], [1.0, 0.0, 1.0, 1.0]]):
+        a = n(g, ANISO, seed=40 + i, X_Amount=12, Y_Amount=360, smoothness=0.15, disorder=0.6)
+        if mat is not None:
+            t = g.node("transformation", matrix=mat, offset=[0.0, 0.0])
+            a = g.link(a, t, "input")
+        a = g.warp(remap(g, a, 0.72, 1.0), n(g, PERLIN, seed=50 + i, scale=12), 2.0)
+        blades = a if blades is None else g.blend(a, blades, "max")
+    cover = thresh(g, n(g, CLOUDS2, seed=4, scale=3), 0.32, 0.15)
+    dense = remap(g, n(g, PERLIN, seed=9, scale=4), 0.2, 0.8)
     straw = mul(g, blades, cover)
-    tone = g.gmap(g.blend(sc(g, n(g, PERLIN, seed=6, scale=16), 0.3, 0.7), b1, "overlay"),
+    under = mul(g, sc(g, g.blur(blades, 2.0), 0.0, 1.0), cover)  # matted litter under the top blades
+    tone = g.gmap(g.blend(sc(g, n(g, PERLIN, seed=6, scale=24), 0.3, 0.7), sc(g, dense, 0.3, 0.7), "overlay"),
                   [(0, "#7d6a45"), (0.4, "#a58c58"), (0.7, "#bba170"), (1, "#c7b183")])
+    base = over(g, g.color("#6e5e43"), base, remap(g, under, 0.1, 0.5), 0.7)
     base = over(g, tone, base, straw)
-    base = tint(g, base, "#6f6e4c", mul(g, straw, remap(g, big, 0.7, 1.0)), 0.4)  # a little green-grey left
-    h = add(g, sc(g, straw, 0.0, 0.6), sc(g, hs, 0.0, 0.4))
-    return finish(g, base, h, add(g, sc(g, inv(g, straw), 0.0, 0.05), g.gray(0.86)), 0.0, 0.04, 2.0, ao_radius=3.0, ao_strength=0.2, ao_floor=0.4)
+    base = tint(g, base, "#6f6e4c", mul(g, straw, remap(g, big, 0.7, 1.0)), 0.35)  # a little green-grey left
+    h = add(g, sc(g, straw, 0.0, 0.5), add(g, sc(g, under, 0.0, 0.3), sc(g, hs, 0.0, 0.3)))
+    return finish(g, base, h, add(g, sc(g, inv(g, straw), 0.0, 0.05), g.gray(0.86)), 0.0, 0.04, 2.0, ao_radius=3.0, ao_strength=0.25, ao_floor=0.35)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -718,9 +759,10 @@ def canvas_tent_od(g):
           "Heavier olive-drab duck for truck bows and covers: greener OD, road dust settled in the folds, grease smudges.")
 def canvas_truck_cover_od(g):
     base, h, w, big, folds = cloth(g, 280, ["#45482f", "#56593b", "#66694a"], seed=11, gap=0.1, shape=0.6)
-    dust = mul(g, remap(g, inv(g, folds), 0.3, 0.9), remap(g, n(g, CLOUDS3, seed=4, scale=2), 0.3, 0.9))
-    base = tint(g, base, "#8a7e64", dust, 0.5)
-    base = tint(g, base, "#2b2a22", thresh(g, n(g, LIQUID, seed=5), 0.85, 0.06), 0.5)
+    dust = mul(g, sc(g, inv(g, folds), 0.6, 1.0), remap(g, n(g, CLOUDS3, seed=4, scale=2), 0.35, 1.0))
+    base = tint(g, base, "#7f7a5f", dust, 0.3)  # road dust settled on the tops of the folds, sun-faded
+    stain = thresh(g, n(g, G_SPOTS), 0.55, 0.15)  # small oil and grease spots
+    base = tint(g, base, "#33322a", stain, 0.35)
     return finish(g, base, h, add(g, sc(g, dust, 0.0, 0.06), g.gray(0.86)), 0.0, 0.002, 0.5, ao_radius=2.0, ao_strength=0.2, ao_floor=0.55)
 
 
@@ -744,7 +786,8 @@ def burlap_sandbag(g):
     holes = thresh(g, w, 0.06, 0.04)  # 0 where the sand shows
     v = g.blend(sc(g, w, 0.3, 0.7), sc(g, n(g, GAUSS, seed=4, scale=64), 0.3, 0.7), "overlay", opacity=0.6)
     jute = g.gmap(v, [(0, "#6f5c3e"), (0.5, "#93794f"), (1, "#a98f63")])
-    jute = tint(g, jute, "#b09e77", remap(g, hair, 0.75, 1.0), 0.4)
+    jute = tint(g, jute, "#4e3f29", remap(g, inv(g, w), 0.35, 1.0), 0.65)  # yarn edges and the under-passes
+    jute = tint(g, jute, "#b09e77", remap(g, hair, 0.8, 1.0), 0.2)
     sand = g.gmap(cells(g, 256, seed=5), [(0, "#8b7a5c"), (1, "#a79676")])
     base = over(g, jute, sand, holes)
     base = tint(g, base, "#b3a27f", remap(g, big, 0.65, 1.0), 0.35)
@@ -798,8 +841,8 @@ def od_painted_steel_chipped(g):
     base, h, r, big = od_paint(g, seed=10)
     rf = n(g, G_RUST)
     chip_src = mul(g, n(g, CRYSTAL, seed=3, scale=24), rf)
-    primer = thresh(g, chip_src, 0.78, 0.03)
-    steel = thresh(g, chip_src, 0.86, 0.02)
+    primer = thresh(g, chip_src, 0.2, 0.01)  # ~7% chipped to the red-oxide primer
+    steel = thresh(g, chip_src, 0.27, 0.01)  # ~2.5% through to bare steel
     rust = mul(g, thresh(g, g.blur(primer, 4.0), 0.35, 0.15), remap(g, rf, 0.5, 1.0))
     base = tint(g, base, "#7a3c2a", primer)
     base = tint(g, base, "#66402b", rust, 0.6)
@@ -832,7 +875,7 @@ def galvanized_steel_can(g):
           "Heavily rusted mild steel plate: dark brown scale, orange bloom, pitting and flaking, a few spots of bare metal.")
 def rusty_steel(g):
     rf = n(g, G_RUST)
-    fs = n(g, FSUM3)
+    fs = fbm(g, seed=40)
     pits = thresh(g, cells(g, 160, seed=3), 0.92, 0.03)
     flakes = thresh(g, n(g, CRYSTAL, seed=4, scale=12), 0.7, 0.04)
     v = g.blend(sc(g, fs, 0.3, 0.7), rf, "overlay")
